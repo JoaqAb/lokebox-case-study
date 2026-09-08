@@ -333,5 +333,5 @@ The production repository is private, and so are the client implementation mater
 repository is intentionally scoped to selected architecture, implementation patterns and sanitized
 technical evidence, and excludes anything that identifies the client or their data.
 
-Sanitized excerpts from the production code will be added to the evidence pages in a follow-up
-pass. Deeper technical review can be discussed if needed.
+Selected evidence pages include sanitized production excerpts alongside the architecture
+narrative. Deeper technical review can be discussed if needed.

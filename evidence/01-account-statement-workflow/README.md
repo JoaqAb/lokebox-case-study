@@ -67,6 +67,17 @@ explicit lock block and without a per-counterparty sequence, which would be an u
 sequence objects. A unique constraint on (position, number) exists as a safety net, not as the
 mechanism. A read-then-write with a maximum-plus-one is unsafe under concurrency.
 
+Both decisions are published together as sanitized production excerpts:
+[`snippets/authorization-and-sequence.excerpt.md`](snippets/authorization-and-sequence.excerpt.md).
+The TypeScript region shows the write-capability, membership and feature-capability gates running
+ahead of the correlative call, with every rejection returning before it is reached. The SQL region
+shows the allocator itself: a per-position counter keyed by primary key, and the single
+insert-on-conflict-do-update-returning statement, with no read-then-write anywhere.
+
+The artifact stops deliberately at that boundary. Rendering, storage, the file and emission rows,
+the history entry, the signed URL and delivery are not included. It is an artifact for inspection,
+not a runnable mirror.
+
 ### The renderer does not calculate
 
 The opening balance is a call to the balance function as of the day before the period. The closing
@@ -138,5 +149,3 @@ the client supplied.
 ## Status
 
 Built and deployed, applied in both the development and production databases.
-
-Sanitized production code excerpts will be added in a follow-up pass.

@@ -72,6 +72,18 @@ This ordering matters. An uncertain classifier would otherwise fall back to an a
 direction; replacing that with a configured fact is a strictly better guess, and refusing to
 override an explicit verb is what keeps the person in control.
 
+Both guardrails are published together as a sanitized production excerpt:
+[`snippets/deterministic-prefilter-and-override.excerpt.js`](snippets/deterministic-prefilter-and-override.excerpt.js).
+It shows two functions from the same module: the obvious-capture bypass of section 1, which
+settles the message without a model call only when a verb and an amount are both present, and the
+group-direction override described just above, which returns nothing the moment it finds an
+explicit verb, so a configured label can only fill in a direction the message itself left open.
+
+The pattern definitions both functions consult are intentionally omitted. What the excerpt shows
+is the control flow around them — which check runs first, and what each one refuses to do — not
+the language rules, their coverage or how often they are right. It is an excerpt for inspection,
+not a runnable mirror.
+
 ### 4. The turn arbiter
 
 Before anything is executed, a single pure module answers one question: is this turn the answer to
@@ -140,5 +152,3 @@ execution.
 
 Built, deployed, in production. The pipeline described here is the result of a redesign carried out
 between June and August 2026 that replaced an earlier intent-router architecture.
-
-Sanitized production code excerpts will be added in a follow-up pass.

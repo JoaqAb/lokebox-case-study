@@ -27,6 +27,15 @@ Two properties of the check are stated in the test itself rather than left to be
 Without it the purity boundary erodes one convenient import at a time. With it, a violation is a
 failing test on the commit that introduced it.
 
+The guard is published here as a sanitized production excerpt:
+[`snippets/core-purity-test.excerpt.js`](snippets/core-purity-test.excerpt.js). What was removed is
+internal task references and historical commentary; the comments and the two test labels were
+translated. The forbidden module list, the forbidden package list, the path resolution, the
+violation check and both assertions are the production guard's own, unchanged.
+
+It is an excerpt for inspection, not a runnable mirror. It resolves paths against the private
+repository's layout and is not wired to run in this one.
+
 ## 2. Deterministic test harness with an injected clock
 
 Time is injected at the edge, once, into the turn context, along with the timezone. Nothing deeper
@@ -104,8 +113,14 @@ database manifests each encode a decision once and fail when it is broken.
 ## 7. Scope of these claims
 
 - No code coverage percentage. It is not measured.
-- No continuous integration pipeline. These gates run deliberately, locally, before merges and
-  around schema work. Nothing runs them on push.
+- No continuous integration pipeline runs the QA suite. The purity test, the frozen-clock and
+  regression suites and the database manifest verifiers are run deliberately, locally, before
+  merges and around schema work. Nothing runs them on push, and none of them runs in a
+  deployment build.
+- One gate is wired, and it is named here so it is not mistaken for the rule above: the deployment
+  lint gate of section 4 is part of the build command for the web application, so it runs whenever
+  that deployment build runs. That is one lint configuration over the front-end sources, not the
+  test suite and not a pipeline. The bot's own lint gate runs with the bot test suite, locally.
 - Technical debt is tracked rather than absent. The repository maintains a register of what was
   retired and what replaced it, an inventory of configuration that still lives in code, and named
   open items with their measurements.
@@ -115,5 +130,3 @@ database manifests each encode a decision once and fail when it is broken.
 ## Status
 
 In place and in use.
-
-Sanitized production code excerpts will be added in a follow-up pass.

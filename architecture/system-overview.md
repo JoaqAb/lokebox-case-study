@@ -191,7 +191,8 @@ domains. The bot deploys as a container. The database is migrated by hand agains
 environments in the same session, verified by the non-persistent manifest verifiers described in
 [evidence 04](../evidence/04-supabase-isolation-verification/README.md).
 
-No pipeline builds, tests or deploys this on push. The gates that exist are the lint gate with
-inline suppressions disabled, the bot test suites, the privilege and policy verifiers against both
-databases, and the migration and backwards-compatibility verifiers. These checks are invoked
-manually; no push-triggered CI pipeline is configured.
+There is no general CI pipeline that runs the QA suite on every push. The bot test suites, the
+privilege and policy verifiers against both databases, and the migration and
+backwards-compatibility verifiers are invoked manually. The web application's deployment build is
+different: its build command includes the lint gate with inline suppressions disabled, so that gate
+runs whenever that deployment build runs.

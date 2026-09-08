@@ -104,6 +104,15 @@ The policy verifier is not read-only: it performs temporary DDL inside a transac
 back before completion. The property that holds is that verification never leaves the schema
 different from how it found it.
 
+That step is published here as a sanitized production excerpt:
+[`snippets/policy-canonicalization-rollback.excerpt.mjs`](snippets/policy-canonicalization-rollback.excerpt.mjs).
+It shows the stored-against-stored technique in full: the temporary policies are created only
+inside the savepoint, the stored form is read back from the catalog, and both the success path and
+the failure path return through a rollback, with the enclosing transaction ending in a rollback of
+its own in a `finally`. Nothing the verifier creates survives the check. The excerpt omits
+environment wiring, manifest resolution, the reporting layer and internal references; it is an
+excerpt for inspection, not a runnable public mirror.
+
 It distinguishes three states rather than two: pending (the table or column does not exist yet),
 green (matches), and drift (differs). Collapsing pending into drift makes the report noisy enough
 to stop being read.
@@ -143,5 +152,3 @@ deliberately, before and after schema work and before a merge to production.
 ## Status
 
 In place and in use. The privilege manifest is in blocking mode.
-
-Sanitized production code excerpts will be added in a follow-up pass.
