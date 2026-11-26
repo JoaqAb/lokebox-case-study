@@ -4,6 +4,8 @@ The model interprets. The application decides.
 
 This page describes the sequence a message goes through, and what is kept outside the model.
 
+![How the operations assistant works: inputs, context, validation, record and query](../../assets/assistant-workflow.png)
+
 ---
 
 ## The problem

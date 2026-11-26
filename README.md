@@ -20,6 +20,12 @@ patterns and technical evidence from the private production codebase.
 
 Technical status snapshot: September 7, 2026.
 
+![The Lokey bot on WhatsApp, with demo data: a payment, a cheque and a receipt photo become records](assets/assistant-chat-demo.png)
+
+*Demo data from a fictional business. When the amount is above the business threshold, the entry
+affects a third party's account or the model is not confident, the bot asks for confirmation
+("Sí, guardar", save) before writing anything.*
+
 ---
 
 ## What it is
